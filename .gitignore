@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+uploads/*
+output/*.mp3
+output/*.json
+*.wav
+.idea/
+.vscode/
+.DS_Store
+*.iml
+*.log
