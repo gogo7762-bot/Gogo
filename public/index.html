@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد الأغاني اليمنية بالذكاء الاصطناعي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 مولد الأغاني اليمنية بالذكاء الاصطناعي</h1>
+            <p>حوّل النصوص إلى أغاني يمنية مع إيقاعات موسيقية</p>
+        </header>
+
+        <main>
+            <section class="generator-section">
+                <h2>إنشاء أغنية جديدة</h2>
+                
+                <div class="form-group">
+                    <label for="lyrics">النص (الكلمات):</label>
+                    <textarea id="lyrics" placeholder="أدخل كلمات الأغنية اليمنية هنا... مثلاً: $$ يا قلبي يا صابر على جفا حبيبك$$
+
+أو استخدم أحد الأمثلة:
+- يا طير يا طاير فوق الجبال
+- يا ناس يا ناس سمعوا حكايتي
+- يا بلادي يا أغلى دار
+                        
+يمكنك كتابة بالعربية الفصحى أو اليمنية الدارجة" rows="6"></textarea>
+                    <small>الأحرف المتبقية: <span id="charCount">0</span>/500</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="style">الأسلوب:</label>
+                        <select id="style">
+                            <option value="traditional">تقليدي</option>
+                            <option value="modern">حديث</option>
+                            <option value="folk">شعبي</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tempo">الإيقاع:</label>
+                        <select id="tempo">
+                            <option value="slow">بطيء</option>
+                            <option value="medium" selected>متوسط</option>
+                            <option value="fast">سريع</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mood">المزاج:</label>
+                        <select id="mood">
+                            <option value="neutral" selected>محايد</option>
+                            <option value="happy">سعيد</option>
+                            <option value="sad">حزين</option>
+                            <option value="energetic">نشيط</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="btn-primary">
+                        <span class="btn-text">🎤 توليد الأغنية</span>
+                        <span class="btn-loading" style="display: none;">جاري التوليد...</span>
+                    </button>
+                    <button id="loadDemoBtn" class="btn-secondary">تحميل مثال</button>
+                </div>
+            </section>
+
+            <section id="resultSection" class="result-section" style="display: none;">
+                <h2>نتيجة التوليد</h2>
+                <div id="resultContent"></div>
+            </section>
+
+            <section id="rhythmDemoSection" class="rhythm-demo-section" style="display: none;">
+                <h3>🎼 عرض الإيقاع</h3>
+                <div id="rhythmInfo"></div>
+                <div class="rhythm-visualizer">
+                    <div class="rhythm-bars" id="rhythmBars"></div>
+                </div>
+                <div class="button-group">
+                    <button id="playRhythmBtn" class="btn-play">▶️ تشغيل الإيقاع</button>
+                    <button id="stopRhythmBtn" class="btn-stop" style="display: none;">⏹️ إيقاف</button>
+                </div>
+            </section>
+
+            <section class="songs-list-section">
+                <h2>قائمة الأغاني</h2>
+                <div id="songsList">
+                    <p>لا توجد أغاني بعد. ابدأ بتوليد أغنية!</p>
+                </div>
+                <button id="refreshListBtn" class="btn-secondary">🔄 تحديث القائمة</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>تطبيق يمني لتوليد الأغاني بالذكاء الاصطناعي | تم التطوير خصيصاً للموسيقى اليمنية</p>
+            <p id="apiStatus">جاري الاتصال بالخادم...</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner">التوليد جارٍ...</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
